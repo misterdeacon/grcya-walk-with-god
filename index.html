@@ -9,19 +9,16 @@
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f4f0;color:#1a1a1a;min-height:100vh;display:flex;justify-content:center;padding:2rem 1rem;}
 #app{width:100%;max-width:640px;}
 .screen{display:none;}.screen.active{display:block;}
-/* typography */
 h1{font-size:20px;font-weight:600;margin-bottom:2px;}
 h2{font-size:17px;font-weight:500;margin-bottom:8px;}
 .muted{font-size:13px;color:#666;}
-.section-label{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#999;margin:1.5rem 0 8px;}
-/* cards */
+.section-label{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#999;margin:1.4rem 0 8px;}
 .card{background:#fff;border:1px solid #e5e5e0;border-radius:12px;padding:1.25rem;margin-bottom:1rem;}
 .mode-card{background:#fff;border:1px solid #e5e5e0;border-radius:12px;padding:.9rem 1.1rem;cursor:pointer;transition:border-color .15s,box-shadow .15s;display:flex;align-items:center;gap:12px;margin-bottom:8px;}
 .mode-card:hover{border-color:#aaa;box-shadow:0 2px 8px rgba(0,0,0,.07);}
 .mode-icon{font-size:22px;width:36px;text-align:center;flex-shrink:0;}
 .mode-title{font-weight:500;font-size:15px;}
 .mode-desc{font-size:12px;color:#777;margin-top:2px;}
-/* buttons */
 .btn{display:inline-block;padding:8px 20px;border:1px solid #ccc;border-radius:8px;background:transparent;color:#1a1a1a;font-size:14px;cursor:pointer;transition:background .15s;font-family:inherit;}
 .btn:hover{background:#f0eeea;}
 .btn-primary{background:#1a1a1a;color:#fff;border-color:#1a1a1a;}
@@ -30,39 +27,28 @@ h2{font-size:17px;font-weight:500;margin-bottom:8px;}
 .btn-ghost{border-color:transparent;color:#888;}
 .btn-ghost:hover{background:#f0eeea;color:#1a1a1a;}
 .btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center;}
-/* progress */
 .progress-bar{height:4px;background:#e5e5e0;border-radius:2px;margin-bottom:1.5rem;}
 .progress-fill{height:100%;background:#1a1a1a;border-radius:2px;transition:width .3s;}
-/* stats */
 .stats-row{display:flex;gap:10px;margin-bottom:1.5rem;}
 .stat-box{flex:1;background:#eeede9;border-radius:8px;padding:10px 12px;}
 .stat-label{font-size:11px;color:#777;}
 .stat-val{font-size:20px;font-weight:500;}
-/* feedback */
+textarea{width:100%;border:1px solid #ccc;border-radius:8px;padding:10px 12px;font-size:15px;font-family:inherit;line-height:1.7;resize:vertical;background:#fff;color:#1a1a1a;min-height:110px;}
+textarea:focus{outline:none;border-color:#999;}
 .feedback-box{border-radius:8px;padding:12px 14px;margin-top:12px;font-size:14px;line-height:1.75;}
 .fb-correct{background:#eaf3de;color:#3b6d11;border:1px solid #97c459;}
 .fb-wrong{background:#faece7;color:#993c1d;border:1px solid #f0997b;}
 .fb-skip{background:#f5f4f0;border:1px solid #ddd;color:#555;}
-/* hint btn */
 .hint-btn{font-size:12px;padding:3px 12px;border-radius:20px;background:#eeede9;color:#666;cursor:pointer;border:1px solid #e0deda;font-family:inherit;}
 .hint-btn:hover{background:#e5e4e0;}
-/* volume tags */
 .vol-tag{display:inline-block;font-size:11px;padding:2px 7px;border-radius:20px;}
 .vol-1{background:#eaf3de;color:#3b6d11;border:1px solid #c0dd97;}
 .vol-3{background:#e6f1fb;color:#185fa5;border:1px solid #b5d4f4;}
 .vol-3o{background:#faeeda;color:#854f0b;border:1px solid #fac775;}
-/* textarea */
-textarea{width:100%;border:1px solid #ccc;border-radius:8px;padding:10px 12px;font-size:15px;font-family:inherit;line-height:1.7;resize:vertical;background:#fff;color:#1a1a1a;min-height:110px;}
-textarea:focus{outline:none;border-color:#999;}
-/* fill blanks */
-.fill-blank{border:none;border-bottom:2px solid #1a1a1a;margin:0 2px;padding:0 3px;font-size:15px;font-family:inherit;background:transparent;color:#1a1a1a;outline:none;text-align:center;vertical-align:bottom;}
-.fill-blank:focus{border-bottom-color:#378add;}
-/* study */
 .study-section-title{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#999;margin:1.25rem 0 8px;padding-bottom:6px;border-bottom:1px solid #e5e5e0;}
 .study-verse-card{background:#fff;border:1px solid #e5e5e0;border-radius:10px;padding:1rem 1.25rem;margin-bottom:8px;}
 .study-ref{font-size:13px;font-weight:500;color:#444;margin-bottom:5px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
 .study-text{font-size:14px;line-height:1.9;color:#1a1a1a;}
-/* tiles */
 .tiles-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:.5rem;}
 .tile{background:#fff;border:1px solid #e5e5e0;border-radius:10px;padding:14px;cursor:pointer;transition:border-color .15s,box-shadow .15s;position:relative;min-height:85px;display:flex;flex-direction:column;justify-content:space-between;}
 .tile:hover{border-color:#999;box-shadow:0 2px 8px rgba(0,0,0,.07);}
@@ -70,27 +56,24 @@ textarea:focus{outline:none;border-color:#999;}
 .tile-book{font-size:12px;color:#888;margin-top:2px;}
 .tile-hint{font-size:12px;color:#185fa5;margin-top:8px;line-height:1.5;min-height:18px;}
 .mastered-dot{width:7px;height:7px;border-radius:50%;background:#1d9e75;position:absolute;top:10px;right:10px;}
-/* ref display */
 .ref-display{text-align:center;padding:2.25rem 1.5rem;background:#fff;border:1px solid #e5e5e0;border-radius:12px;margin-bottom:1rem;}
 .ref-book{font-size:19px;font-weight:500;color:#555;margin-bottom:5px;}
 .ref-verse{font-size:34px;font-weight:600;color:#1a1a1a;letter-spacing:1px;}
-/* setup */
 .setup-group{margin-bottom:1.25rem;}
 .setup-label{font-size:14px;font-weight:500;margin-bottom:8px;color:#333;}
 .checkbox-row{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:14px;cursor:pointer;}
 .checkbox-row input{width:16px;height:16px;cursor:pointer;accent-color:#1a1a1a;}
 .number-input{width:80px;padding:6px 10px;border:1px solid #ccc;border-radius:8px;font-size:15px;font-family:inherit;text-align:center;}
 .number-input:focus{outline:none;border-color:#999;}
-/* score */
 .score-big{font-size:58px;font-weight:600;text-align:center;margin:1rem 0 .25rem;}
 .score-sub{font-size:15px;color:#666;text-align:center;margin-bottom:1.5rem;}
 .score-breakdown{display:grid;gap:8px;margin-bottom:1.5rem;}
 .score-row{display:flex;justify-content:space-between;align-items:center;font-size:14px;padding:8px 12px;background:#fff;border-radius:8px;border:1px solid #e5e5e0;}
-/* diff */
 .diff-correct{color:#1d9e75;}
 .diff-wrong{color:#d85a30;text-decoration:underline;}
 .diff-missing{color:#d85a30;font-style:italic;}
-/* modal */
+.fill-blank{border:none;border-bottom:2px solid #1a1a1a;margin:0 2px;padding:0 4px;font-size:15px;font-family:inherit;background:transparent;color:#1a1a1a;outline:none;text-align:center;vertical-align:bottom;}
+.fill-blank:focus{border-bottom-color:#378add;}
 .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:200;align-items:center;justify-content:center;}
 .modal-overlay.open{display:flex;}
 .modal-box{background:#fff;border-radius:12px;padding:1.5rem;max-width:520px;width:90%;max-height:80vh;overflow-y:auto;}
@@ -100,7 +83,7 @@ textarea:focus{outline:none;border-color:#999;}
 <body>
 <div id="app">
 
-<!-- ═══ HOME ═══ -->
+<!-- HOME -->
 <div id="screen-home" class="screen active">
   <div style="margin-bottom:1.25rem;">
     <h1>《与神同行》</h1>
@@ -111,7 +94,6 @@ textarea:focus{outline:none;border-color:#999;}
     <div class="stat-box"><div class="stat-label">Correct</div><div class="stat-val" id="stat-correct">0</div></div>
     <div class="stat-box"><div class="stat-label">Streak 🔥</div><div class="stat-val" id="stat-streak">0</div></div>
   </div>
-
   <div class="section-label">📖 Learn</div>
   <div class="mode-card" onclick="navTo('screen-study')">
     <div class="mode-icon">🗒️</div>
@@ -121,7 +103,6 @@ textarea:focus{outline:none;border-color:#999;}
     <div class="mode-icon">🃏</div>
     <div><div class="mode-title">学习卡 Study cards</div><div class="mode-desc">Hover to peek · click to reveal</div></div>
   </div>
-
   <div class="section-label">✏️ Quiz</div>
   <div class="mode-card" onclick="navTo('screen-gr-setup')">
     <div class="mode-icon">📝</div>
@@ -133,7 +114,7 @@ textarea:focus{outline:none;border-color:#999;}
   </div>
 </div>
 
-<!-- ═══ STUDY ═══ -->
+<!-- STUDY -->
 <div id="screen-study" class="screen">
   <div style="display:flex;align-items:center;gap:12px;margin-bottom:1.25rem;">
     <button class="btn btn-sm" onclick="goHome()">← Back</button>
@@ -142,7 +123,7 @@ textarea:focus{outline:none;border-color:#999;}
   <div id="study-content"></div>
 </div>
 
-<!-- ═══ STUDY CARDS ═══ -->
+<!-- STUDY CARDS -->
 <div id="screen-cards" class="screen">
   <div style="display:flex;align-items:center;gap:12px;margin-bottom:.5rem;">
     <button class="btn btn-sm" onclick="goHome()">← Back</button>
@@ -152,7 +133,7 @@ textarea:focus{outline:none;border-color:#999;}
   <div class="tiles-grid" id="tiles-grid"></div>
 </div>
 
-<!-- ═══ GR SETUP ═══ -->
+<!-- GR SETUP -->
 <div id="screen-gr-setup" class="screen">
   <div style="display:flex;align-items:center;gap:12px;margin-bottom:1.25rem;">
     <button class="btn btn-sm" onclick="goHome()">← Back</button>
@@ -172,13 +153,13 @@ textarea:focus{outline:none;border-color:#999;}
   <button class="btn btn-primary" onclick="startGR()">Start →</button>
 </div>
 
-<!-- ═══ GR GAME ═══ -->
+<!-- GR GAME -->
 <div id="screen-gr" class="screen">
   <div style="display:flex;align-items:center;gap:12px;margin-bottom:1rem;">
     <button class="btn btn-sm" onclick="goHome()">← Back</button>
     <span class="muted" id="gr-counter"></span>
   </div>
-  <div class="progress-bar"><div class="progress-fill" id="gr-progress"></div></div>
+  <div class="progress-bar"><div class="progress-fill" id="gr-progress" style="width:0%"></div></div>
   <div class="ref-display">
     <div class="ref-book" id="gr-book"></div>
     <div class="ref-verse" id="gr-ref"></div>
@@ -195,7 +176,7 @@ textarea:focus{outline:none;border-color:#999;}
   </div>
 </div>
 
-<!-- ═══ GR SCORE ═══ -->
+<!-- GR SCORE -->
 <div id="screen-gr-score" class="screen">
   <h2 style="margin-bottom:1rem;">经文默写 Results</h2>
   <div class="score-big" id="gr-score-pct"></div>
@@ -207,7 +188,7 @@ textarea:focus{outline:none;border-color:#999;}
   </div>
 </div>
 
-<!-- ═══ FILL SETUP ═══ -->
+<!-- FILL SETUP -->
 <div id="screen-fill-setup" class="screen">
   <div style="display:flex;align-items:center;gap:12px;margin-bottom:1.25rem;">
     <button class="btn btn-sm" onclick="goHome()">← Back</button>
@@ -227,16 +208,16 @@ textarea:focus{outline:none;border-color:#999;}
   <button class="btn btn-primary" onclick="startFill()">Start →</button>
 </div>
 
-<!-- ═══ FILL GAME ═══ -->
+<!-- FILL GAME -->
 <div id="screen-fill" class="screen">
   <div style="display:flex;align-items:center;gap:12px;margin-bottom:1rem;">
     <button class="btn btn-sm" onclick="goHome()">← Back</button>
     <span class="muted" id="fill-counter"></span>
   </div>
-  <div class="progress-bar"><div class="progress-fill" id="fill-progress"></div></div>
+  <div class="progress-bar"><div class="progress-fill" id="fill-progress" style="width:0%"></div></div>
   <div class="card">
     <div style="font-size:13px;color:#666;margin-bottom:8px;" id="fill-ref"></div>
-    <div id="fill-verse" style="font-size:15px;line-height:2.8;"></div>
+    <div id="fill-verse" style="font-size:15px;line-height:2.9;"></div>
   </div>
   <div class="btn-row" id="fill-actions">
     <button class="btn btn-primary" onclick="checkFill()">Check</button>
@@ -249,7 +230,7 @@ textarea:focus{outline:none;border-color:#999;}
   </div>
 </div>
 
-<!-- ═══ FILL SCORE ═══ -->
+<!-- FILL SCORE -->
 <div id="screen-fill-score" class="screen">
   <h2 style="margin-bottom:1rem;">填空 Results</h2>
   <div class="score-big" id="fill-score-pct"></div>
@@ -320,13 +301,368 @@ const VERSES = [
  {book:"马太福音",ref:"28:18-20",vol:"3",
   text:"耶稣进前来，对他们说：天上地下所有的权柄都赐给我了。所以，你们要去，使万民作我的门徒，奉父、子、圣灵的名给他们施洗。凡我所吩咐你们的，都教训他们遵守，我就常与你们同在，直到世界的末了。",
   phrases:["耶稣","进","前来","对","他们","说","天上","地下","所有","的","权柄","都","赐给","我","了","所以","你们","要","去","使","万民","作","我","的","门徒","奉父","子","圣灵","的","名","给","他们","施洗","凡","我","所","吩咐","你们","的","都","教训","他们","遵守","我","就","常","与","你们","同","在","直到","世界","的","末了"]},
-  {book:"彼得前书",ref:"4:19",vol:"3 Opt",
+ {book:"彼得前书",ref:"4:19",vol:"3o",
   text:"所以，那照神旨意受苦的人要一心为善，将自己灵魂交与那信实的造化之主。",
   phrases:["所以","那照","神","旨意","受苦","的","人","要","一心","为善","将","自己","灵魂","交与","那","信实","的","造化","之主"]},
- {book:"哥林多前书",ref:"6:20",vol:"3 Opt",
+ {book:"哥林多前书",ref:"6:20",vol:"3o",
   text:"因为你们是重价买来的。所以，要在你们的身子上荣耀神。",
   phrases:["因为","你们","是","重价","买来","的","所以","要","在","你们","的","身子","上","荣耀","神"]},
- {book:"歌罗西书",ref:"3:23-24",vol:"3 Opt",
+ {book:"歌罗西书",ref:"3:23-24",vol:"3o",
   text:"无论做什么，都要从心里做，像是给主做的，不是给人做的，因你们知道从主那里必得着基业为赏赐；你们所事奉的乃是主基督。",
   phrases:["无论","做","什么","都","要","从","心里","做","像是","给","主","做","的","不是","给","人","做","的","因","你们","知道","从主","那里","必得","着","基业","为","赏赐","你们","所事","奉","的","乃是","主基督"]}
 ];
+
+const VOL_LABEL = {"1":"第一册","3":"第三册","3o":"第三册 Optional"};
+const VOL_CLASS = {"1":"vol-1","3":"vol-3","3o":"vol-3o"};
+const PUNCT = /[，。；：、？！""''《》\s]/g;
+
+// ─── STATE ──────────────────────────────────────────────────────────────────
+let S = {attempts:0, correct:0, streak:0, mastered:new Set()};
+let grSt = {}, fillSt = {};
+
+function loadStats(){
+  try{const d=JSON.parse(localStorage.getItem('wgsxbsx')||'{}');
+    if(d.a)S.attempts=d.a; if(d.c)S.correct=d.c; if(d.s)S.streak=d.s;
+    if(d.m)S.mastered=new Set(d.m);
+  }catch(e){}
+}
+function saveStats(){
+  try{localStorage.setItem('wgsxbsx',JSON.stringify({a:S.attempts,c:S.correct,s:S.streak,m:[...S.mastered]}));}catch(e){}
+}
+loadStats();
+
+function updateHome(){
+  document.getElementById('stat-attempts').textContent=S.attempts;
+  document.getElementById('stat-correct').textContent=S.correct;
+  document.getElementById('stat-streak').textContent=S.streak;
+  document.getElementById('home-mastered').textContent=S.mastered.size;
+}
+
+// ─── NAVIGATION ─────────────────────────────────────────────────────────────
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function navTo(id){
+  if(id==='screen-study') renderStudy();
+  if(id==='screen-cards') renderCards();
+  showScreen(id);
+}
+function goHome(){showScreen('screen-home');updateHome();}
+
+// ─── HELPERS ────────────────────────────────────────────────────────────────
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+function stripPunct(s){return s.replace(PUNCT,'');}
+function volTag(v){return `<span class="vol-tag ${VOL_CLASS[v]}">${VOL_LABEL[v]}</span>`;}
+function getPool(vols){return VERSES.map((v,i)=>({...v,i})).filter(v=>vols.includes(v.vol));}
+function getVols(prefix){
+  const v=[];
+  if(document.getElementById(prefix+'-vol1').checked)v.push('1');
+  if(document.getElementById(prefix+'-vol3').checked)v.push('3');
+  if(document.getElementById(prefix+'-vol3o').checked)v.push('3o');
+  return v;
+}
+function updateMax(prefix){
+  const max=getPool(getVols(prefix)).length;
+  document.getElementById(prefix+'-max').textContent=max;
+  const el=document.getElementById(prefix+'-qcount');
+  if(parseInt(el.value)>max)el.value=max;
+}
+['gr','fill'].forEach(p=>['vol1','vol3','vol3o'].forEach(v=>{
+  document.getElementById(p+'-'+v).addEventListener('change',()=>updateMax(p));
+}));
+
+function getGrade(p){
+  if(p===100)return '🏆 Perfect!';
+  if(p>=90)return '🌟 Excellent!';
+  if(p>=80)return '✨ Great job!';
+  if(p>=60)return '📖 Keep practicing!';
+  return '💪 Study more & try again!';
+}
+
+// similarity ignoring punctuation
+function sim(a,b){
+  a=stripPunct(a); b=stripPunct(b);
+  if(!a||!b)return 0;
+  const la=a.length,lb=b.length;
+  const m=Array.from({length:la+1},(_,i)=>Array.from({length:lb+1},(_,j)=>i===0?j:j===0?i:0));
+  for(let i=1;i<=la;i++)for(let j=1;j<=lb;j++)m[i][j]=a[i-1]===b[j-1]?m[i-1][j-1]:1+Math.min(m[i-1][j],m[i][j-1],m[i-1][j-1]);
+  return 1-m[la][lb]/Math.max(la,lb);
+}
+
+function renderDiff(u,c){
+  u=stripPunct(u); c=stripPunct(c);
+  return [...c].map((ch,i)=>{
+    const uc=u[i];
+    if(uc===undefined)return`<span class="diff-missing">${ch}</span>`;
+    if(uc===ch)return`<span class="diff-correct">${ch}</span>`;
+    return`<span class="diff-wrong">${ch}</span>`;
+  }).join('');
+}
+
+// ─── STUDY MODE ─────────────────────────────────────────────────────────────
+function renderStudy(){
+  const groups={"1":[],"3":[],"3o":[]};
+  VERSES.forEach(v=>groups[v.vol].push(v));
+  const titles={"1":"第一册 Volume 1","3":"第三册 Volume 3","3o":"第三册 Optional"};
+  let html='';
+  for(const vol of["1","3","3o"]){
+    html+=`<div class="study-section-title">${titles[vol]}</div>`;
+    groups[vol].forEach(v=>{
+      html+=`<div class="study-verse-card">
+        <div class="study-ref">${v.book} ${v.ref} ${volTag(v.vol)}</div>
+        <div class="study-text">${v.text}</div>
+      </div>`;
+    });
+  }
+  document.getElementById('study-content').innerHTML=html;
+}
+
+// ─── STUDY CARDS ────────────────────────────────────────────────────────────
+function renderCards(){
+  document.getElementById('tiles-grid').innerHTML=VERSES.map((v,i)=>`
+    <div class="tile" onmouseenter="showHint(${i})" onmouseleave="hideHint(${i})" onclick="openModal(${i})">
+      ${S.mastered.has(i)?'<div class="mastered-dot"></div>':''}
+      <div>
+        <div class="tile-ref">${v.ref}</div>
+        <div class="tile-book">${v.book}</div>
+        <div style="margin-top:4px;">${volTag(v.vol)}</div>
+      </div>
+      <div class="tile-hint" id="th-${i}"></div>
+    </div>`).join('');
+}
+function showHint(i){const el=document.getElementById('th-'+i);if(el)el.textContent=[...VERSES[i].text].slice(0,8).join('')+'…';}
+function hideHint(i){const el=document.getElementById('th-'+i);if(el)el.textContent='';}
+
+function openModal(i){
+  const v=VERSES[i];
+  document.getElementById('modal-ref').textContent=v.book+' '+v.ref;
+  document.getElementById('modal-vol').innerHTML=volTag(v.vol);
+  document.getElementById('modal-text').textContent=v.text;
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal(e){if(e.target===document.getElementById('modal'))document.getElementById('modal').classList.remove('open');}
+
+// ─── GR GAME ────────────────────────────────────────────────────────────────
+function startGR(){
+  const vols=getVols('gr');
+  if(!vols.length){alert('Please select at least one volume.');return;}
+  const pool=shuffle(getPool(vols));
+  const n=Math.min(Math.max(1,parseInt(document.getElementById('gr-qcount').value)||5),pool.length);
+  grSt={pool:pool.slice(0,n),idx:0,results:[],answered:false,hintGiven:false};
+  loadGRQ();
+  showScreen('screen-gr');
+}
+
+function loadGRQ(){
+  const q=grSt.pool[grSt.idx];
+  grSt.answered=false; grSt.hintGiven=false;
+  const n=grSt.pool.length, i=grSt.idx;
+  document.getElementById('gr-book').textContent=q.book;
+  document.getElementById('gr-ref').textContent=q.ref;
+  document.getElementById('gr-counter').textContent=(i+1)+' / '+n;
+  document.getElementById('gr-progress').style.width=Math.round((i/n)*100)+'%';
+  document.getElementById('gr-feedback').innerHTML='';
+  document.getElementById('gr-next').style.display='none';
+  document.getElementById('gr-input').value='';
+  document.getElementById('gr-input').placeholder='根据以上经文出处，写出经文内容…';
+  document.getElementById('gr-next-btn').textContent=grSt.idx===grSt.pool.length-1?'See results →':'Next →';
+  setTimeout(()=>document.getElementById('gr-input').focus(),80);
+}
+
+function checkGR(){
+  if(grSt.answered)return;
+  const q=grSt.pool[grSt.idx];
+  const raw=document.getElementById('gr-input').value.trim();
+  if(!raw)return;
+  const s=sim(raw,q.text);
+  grSt.answered=true; S.attempts++;
+  const ok=s>=0.85;
+  if(ok){S.correct++;S.streak++;S.mastered.add(q.i);}else{S.streak=0;}
+  grSt.results.push({ref:q.book+' '+q.ref,s,ok,correct:q.text,user:raw});
+  document.getElementById('gr-feedback').innerHTML=ok
+    ?`<div class="feedback-box fb-correct">✓ 答对了！Accuracy: ${Math.round(s*100)}%</div>`
+    :`<div class="feedback-box fb-wrong">Accuracy: ${Math.round(s*100)}%<br><br><b>Correct:</b><br><span style="font-size:14px;line-height:1.85;">${renderDiff(raw,q.text)}</span></div>`;
+  document.getElementById('gr-next').style.display='block';
+  saveStats();
+}
+
+function skipGR(){
+  if(grSt.answered)return;
+  const q=grSt.pool[grSt.idx];
+  grSt.answered=true; S.attempts++;S.streak=0;
+  grSt.results.push({ref:q.book+' '+q.ref,s:0,ok:false,correct:q.text,skipped:true});
+  document.getElementById('gr-feedback').innerHTML=`<div class="feedback-box fb-skip">Skipped.<br><br><b>Correct:</b><br><span style="font-size:14px;line-height:1.85;">${q.text}</span></div>`;
+  document.getElementById('gr-next').style.display='block';
+  saveStats();
+}
+
+function showGRHint(){
+  if(grSt.hintGiven)return; grSt.hintGiven=true;
+  const q=grSt.pool[grSt.idx];
+  document.getElementById('gr-input').placeholder=[...q.text].slice(0,8).join('')+'…';
+}
+
+function nextGR(){
+  grSt.idx++;
+  if(grSt.idx>=grSt.pool.length){showGRScore();return;}
+  loadGRQ();
+}
+
+function showGRScore(){
+  const res=grSt.results;
+  const correct=res.filter(r=>r.ok).length, total=res.length;
+  const pct=Math.round((correct/total)*100);
+  document.getElementById('gr-score-pct').textContent=pct+'%';
+  document.getElementById('gr-score-pct').style.color=pct>=80?'#1d9e75':pct>=50?'#ba7517':'#d85a30';
+  document.getElementById('gr-score-sub').textContent=`${correct} / ${total} correct · ${getGrade(pct)}`;
+  document.getElementById('gr-score-bd').innerHTML=res.map(r=>`
+    <div class="score-row">
+      <span style="font-weight:500;">${r.ref}</span>
+      <span style="color:${r.ok?'#1d9e75':'#d85a30'}">${r.skipped?'Skipped':Math.round(r.s*100)+'%'} ${r.ok?'✓':'✗'}</span>
+    </div>`).join('');
+  showScreen('screen-gr-score');
+}
+
+// ─── FILL GAME ───────────────────────────────────────────────────────────────
+function startFill(){
+  const vols=getVols('fill');
+  if(!vols.length){alert('Please select at least one volume.');return;}
+  const pool=shuffle(getPool(vols));
+  const n=Math.min(Math.max(1,parseInt(document.getElementById('fill-qcount').value)||5),pool.length);
+  fillSt={pool:pool.slice(0,n),idx:0,results:[],answered:false,hintGiven:false,blanks:[]};
+  loadFillQ();
+  showScreen('screen-fill');
+}
+
+function loadFillQ(){
+  const q=fillSt.pool[fillSt.idx];
+  fillSt.answered=false; fillSt.hintGiven=false;
+  const n=fillSt.pool.length, i=fillSt.idx;
+  document.getElementById('fill-ref').innerHTML=q.book+' '+q.ref+' &nbsp;'+volTag(q.vol);
+  document.getElementById('fill-counter').textContent=(i+1)+' / '+n;
+  document.getElementById('fill-progress').style.width=Math.round((i/n)*100)+'%';
+  document.getElementById('fill-feedback').innerHTML='';
+  document.getElementById('fill-next').style.display='none';
+  document.getElementById('fill-actions').style.display='flex';
+  document.getElementById('fill-next-btn').textContent=fillSt.idx===fillSt.pool.length-1?'See results →':'Next →';
+  renderFillVerse(q);
+}
+
+function renderFillVerse(q){
+  // Use the phrases array; hide ~35% of non-trivial phrases
+  const phrases=q.phrases;
+  const trivial=new Set(["的","了","是","在","有","和","也","都","就","但","而","与","或","把","为","以","及","不","很","这","那","其","我","你","他","她","它","们","上","下","中","来","去","对","到","从","后","前","要","于","可","如","所","因","叫","将","使","让","被","比","只","一","二","三","四","五","六","七","八","九","十"]);
+  const eligible=phrases.map((p,i)=>i).filter(i=>phrases[i].length>=1&&!trivial.has(phrases[i]));
+  const hideCount=Math.max(2,Math.floor(eligible.length*0.35));
+  const hidden=new Set(shuffle(eligible).slice(0,hideCount));
+  fillSt.blanks=[];
+
+  // Build full text with phrase positions
+  // Re-join phrases with original punctuation by matching against the original text
+  let html='';
+  let textPos=0;
+  const origText=q.text;
+
+  phrases.forEach((phrase,pi)=>{
+    // Find phrase in remaining text
+    const idx=origText.indexOf(phrase,textPos);
+    // Add any punctuation/spaces between last position and this phrase
+    if(idx>textPos) html+=origText.slice(textPos,idx);
+    textPos=idx+phrase.length;
+
+    if(hidden.has(pi)){
+      const id='fb'+pi;
+      const w=Math.max(32,phrase.length*18);
+      fillSt.blanks.push({id,answer:phrase});
+      html+=`<input class="fill-blank" id="${id}" style="width:${w}px;" autocomplete="off" autocorrect="off">`;
+    } else {
+      html+=phrase;
+    }
+  });
+  // append any trailing punctuation
+  if(textPos<origText.length) html+=origText.slice(textPos);
+
+  document.getElementById('fill-verse').innerHTML=html;
+}
+
+function checkFill(){
+  if(fillSt.answered)return;
+  let correct=0;
+  fillSt.blanks.forEach(b=>{
+    const el=document.getElementById(b.id);
+    if(!el)return;
+    // compare ignoring punctuation
+    const userVal=stripPunct(el.value.trim());
+    const ans=stripPunct(b.answer);
+    if(userVal===ans){
+      el.style.color='#1d9e75';el.style.borderBottomColor='#1d9e75';
+      el.value=b.answer; correct++;
+    } else {
+      el.style.color='#d85a30';el.style.borderBottomColor='#d85a30';
+      el.value=b.answer;
+    }
+  });
+  fillSt.answered=true; S.attempts++;
+  const total=fillSt.blanks.length;
+  const pct=total>0?Math.round((correct/total)*100):100;
+  const ok=pct>=80;
+  if(ok){S.correct++;S.streak++;S.mastered.add(fillSt.pool[fillSt.idx].i);}else{S.streak=0;}
+  fillSt.results.push({ref:fillSt.pool[fillSt.idx].book+' '+fillSt.pool[fillSt.idx].ref,correct,total,pct,ok});
+  document.getElementById('fill-feedback').innerHTML=ok
+    ?`<div class="feedback-box fb-correct">✓ 答对了！${correct} / ${total} blanks correct (${pct}%)</div>`
+    :`<div class="feedback-box fb-wrong">${correct} / ${total} blanks correct (${pct}%). Correct answers shown above.</div>`;
+  document.getElementById('fill-next').style.display='block';
+  document.getElementById('fill-actions').style.display='none';
+  saveStats();
+}
+
+function skipFill(){
+  if(fillSt.answered)return;
+  fillSt.blanks.forEach(b=>{
+    const el=document.getElementById(b.id);
+    if(el){el.value=b.answer;el.style.color='#999';el.style.borderBottomColor='#ccc';}
+  });
+  fillSt.answered=true; S.attempts++;S.streak=0;
+  fillSt.results.push({ref:fillSt.pool[fillSt.idx].book+' '+fillSt.pool[fillSt.idx].ref,correct:0,total:fillSt.blanks.length,pct:0,ok:false,skipped:true});
+  document.getElementById('fill-feedback').innerHTML='<div class="feedback-box fb-skip">Skipped. Correct answers shown above.</div>';
+  document.getElementById('fill-next').style.display='block';
+  document.getElementById('fill-actions').style.display='none';
+  saveStats();
+}
+
+function showFillHint(){
+  if(fillSt.hintGiven)return; fillSt.hintGiven=true;
+  const empty=fillSt.blanks.filter(b=>{const el=document.getElementById(b.id);return el&&!el.value.trim();});
+  if(!empty.length)return;
+  const pick=empty[Math.floor(Math.random()*empty.length)];
+  const el=document.getElementById(pick.id);
+  if(el){el.value=pick.answer;el.style.color='#185fa5';el.style.borderBottomColor='#185fa5';}
+}
+
+function nextFill(){
+  fillSt.idx++;
+  if(fillSt.idx>=fillSt.pool.length){showFillScore();return;}
+  loadFillQ();
+}
+
+function showFillScore(){
+  const res=fillSt.results;
+  const totalB=res.reduce((s,r)=>s+r.total,0);
+  const corrB=res.reduce((s,r)=>s+r.correct,0);
+  const pct=totalB>0?Math.round((corrB/totalB)*100):0;
+  document.getElementById('fill-score-pct').textContent=pct+'%';
+  document.getElementById('fill-score-pct').style.color=pct>=80?'#1d9e75':pct>=50?'#ba7517':'#d85a30';
+  document.getElementById('fill-score-sub').textContent=`${corrB} / ${totalB} blanks correct · ${getGrade(pct)}`;
+  document.getElementById('fill-score-bd').innerHTML=res.map(r=>`
+    <div class="score-row">
+      <span style="font-weight:500;">${r.ref}</span>
+      <span style="color:${r.ok?'#1d9e75':'#d85a30'}">${r.skipped?'Skipped':r.correct+'/'+r.total+' ('+r.pct+'%)'} ${r.ok?'✓':'✗'}</span>
+    </div>`).join('');
+  showScreen('screen-fill-score');
+}
+
+updateHome();
+</script>
+</body>
+</html>
