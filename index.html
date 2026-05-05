@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>圣经背诵练习</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f4f0;color:#1a1a1a;min-height:100vh;display:flex;justify-content:center;padding:2rem 1rem;}
+#app{width:100%;max-width:640px;}
+.screen{display:none;} .screen.active{display:block;}
+h1{font-size:22px;font-weight:500;margin-bottom:4px;}
+h2{font-size:18px;font-weight:500;margin-bottom:8px;}
+.muted{font-size:13px;color:#666;}
+.card{background:#fff;border:1px solid #e5e5e0;border-radius:12px;padding:1.25rem;margin-bottom:1rem;}
+.btn{display:inline-block;padding:8px 20px;border:1px solid #ccc;border-radius:8px;background:transparent;color:#1a1a1a;font-size:14px;cursor:pointer;transition:background 0.15s;font-family:inherit;}
+.btn:hover{background:#f0eeea;}
+.btn-primary{background:#1a1a1a;color:#fff;border-color:#1a1a1a;}
+.btn-primary:hover{background:#333;}
+.btn-sm{padding:5px 14px;font-size:13px;}
+.btn-ghost{border-color:transparent;color:#888;}
+.btn-ghost:hover{background:#f0eeea;color:#1a1a1a;}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center;}
+.progress-bar{height:4px;background:#e5e5e0;border-radius:2px;margin-bottom:1.5rem;}
+.progress-fill{height:100%;background:#1a1a1a;border-radius:2px;transition:width 0.3s;}
+.stats-row{display:flex;gap:12px;margin-bottom:1.5rem;}
+.stat-box{flex:1;background:#eeede9;border-radius:8px;padding:10px 12px;}
+.stat-label{font-size:12px;color:#666;}
+.stat-val{font-size:22px;font-weight:500;}
+textarea{width:100%;border:1px solid #ccc;border-radius:8px;padding:10px 12px;font-size:15px;font-family:inherit;line-height:1.7;resize:vertical;background:#fff;color:#1a1a1a;min-height:110px;}
+textarea:focus{outline:none;border-color:#999;}
+.feedback-box{border-radius:8px;padding:12px 14px;margin-top:12px;font-size:14px;line-height:1.7;}
+.feedback-correct{background:#eaf3de;color:#3b6d11;border:1px solid #97c459;}
+.feedback-wrong{background:#faece7;color:#993c1d;border:1px solid #f0997b;}
+.feedback-skip{background:#f5f4f0;border:1px solid #ddd;color:#444;}
+.hint-btn{font-size:12px;padding:3px 12px;border-radius:20px;background:#eeede9;color:#666;cursor:pointer;border:1px solid #e0deda;font-family:inherit;}
+.hint-btn:hover{background:#e5e4e0;}
+.mode-card{background:#fff;border:1px solid #e5e5e0;border-radius:12px;padding:1rem 1.25rem;cursor:pointer;transition:border-color 0.15s,box-shadow 0.15s;margin-bottom:10px;}
+.mode-card:hover{border-color:#999;box-shadow:0 2px 8px rgba(0,0,0,0.06);}
+.mode-card.featured{border-color:#378add;}
+.mode-title{font-weight:500;font-size:15px;}
+.mode-desc{font-size:13px;color:#666;margin-top:3px;}
+.featured-badge{font-size:11px;padding:2px 8px;border-radius:20px;background:#e6f1fb;color:#185fa5;border:1px solid #b5d4f4;margin-left:8px;}
+/* Volume tags */
+.vol-tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;margin-left:6px;font-weight:400;}
+.vol-1{background:#eaf3de;color:#3b6d11;border:1px solid #c0dd97;}
+.vol-3{background:#e6f1fb;color:#185fa5;border:1px solid #b5d4f4;}
+.vol-3o{background:#faeeda;color:#854f0b;border:1px solid #fac775;}
+/* Study list */
+.study-section{margin-bottom:1.5rem;}
+.study-section-title{font-size:13px;font-weight:500;color:#888;text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid #e5e5e0;}
+.study-verse-card{background:#fff;border:1px solid #e5e5e0;border-radius:10px;padding:1rem 1.25rem;margin-bottom:8px;}
+.study-ref{font-size:13px;font-weight:500;color:#444;margin-bottom:6px;display:flex;align-items:center;gap:6px;}
+.study-text{font-size:14px;line-height:1.85;color:#1a1a1a;}
+/* Study card tiles */
+.tiles-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:1rem;}
+.tile{background:#fff;border:1px solid #e5e5e0;border-radius:10px;padding:14px;cursor:pointer;transition:border-color 0.15s,box-shadow 0.15s;position:relative;min-height:80px;display:flex;flex-direction:column;justify-content:space-between;}
+.tile:hover{border-color:#999;box-shadow:0 2px 8px rgba(0,0,0,0.07);}
+.tile-ref{font-size:13px;font-weight:500;color:#1a1a1a;}
+.tile-book{font-size:12px;color:#888;margin-top:2px;}
+.tile-hint{font-size:12px;color:#185fa5;margin-top:8px;line-height:1.5;min-height:18px;}
+.mastered-dot{width:7px;height:7px;border-radius:50%;background:#1d9e75;position:absolute;top:10px;right:10px;}
+/* Ref display */
+.ref-display{text-align:center;padding:2.5rem 1.5rem;background:#fff;border:1px solid #e5e5e0;border-radius:12px;margin-bottom:1rem;}
+.ref-book{font-size:20px;font-weight:500;color:#444;margin-bottom:6px;}
+.ref-verse{font-size:36px;font-weight:500;color:#1a1a1a;letter-spacing:1px;}
+/* Setup screen */
+.setup-group{margin-bottom:1.25rem;}
+.setup-label{font-size:14px;font-weight:500;margin-bottom:8px;color:#333;}
+.checkbox-row{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:14px;cursor:pointer;}
+.checkbox-row input{width:16px;height:16px;cursor:pointer;accent-color:#1a1a1a;}
+.number-input{width:80px;padding:6px 10px;border:1px solid #ccc;border-radius:8px;font-size:15px;font-family:inherit;text-align:center;}
+.number-input:focus{outline:none;border-color:#999;}
+/* Score screen */
+.score-big{font-size:56px;font-weight:500;text-align:center;margin:1rem 0 0.25rem;}
+.score-sub{font-size:15px;color:#666;text-align:center;margin-bottom:1.5rem;}
+.score-breakdown{display:grid;gap:8px;margin-bottom:1.5rem;}
+.score-row{display:flex;justify-content:space-between;font-size:14px;padding:8px 12px;background:#fff;border-radius:8px;border:1px solid #e5e5e0;}
+/* Fill blanks */
+.fill-blank{display:inline-block;border-bottom:2px solid #1a1a1a;margin:0 2px;padding:0 3px;min-width:30px;font-size:15px;font-family:inherit;background:transparent;color:#1a1a1a;outline:none;border-top:none;border-left:none;border-right:none;text-align:center;vertical-align:bottom;}
+.fill-blank:focus{border-bottom-color:#378add;}
+/* Diff */
+.diff-correct{color:#1d9e75;}
+.diff-wrong{color:#d85a30;text-decoration:underline;}
+.diff-missing{color:#d85a30;font-style:italic;}
+/* Modal */
+.modal-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.4);z-index:200;align-items:center;justify-content:center;}
+.modal-overlay.open{display:flex;}
+.modal-box{background:#fff;border-radius:12px;padding:1.5rem;max-width:520px;width:90%;max-height:80vh;overflow-y:auto;}
+@media(max-width:480px){.stats-row{flex-wrap:wrap;}.stat-box{min-width:calc(50% - 6px);}.tiles-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));}}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- HOME -->
+<div id="screen-home" class="screen active">
+  <div style="margin-bottom:1.5rem;">
+    <h1>圣经背诵练习</h1>
+    <p class="muted">Bible Verse Memory · <span id="home-mastered">0</span> / 18 mastered</p>
+  </div>
+  <div class="stats-row">
+    <div class="stat-box"><div class="stat-label">Attempts</div><div class="stat-val" id="stat-attempts">0</div></div>
+    <div class="stat-box"><div class="stat-label">Correct</div><div class="stat-val" id="stat-correct">0</div></div>
+    <div class="stat-box"><div class="stat-label">Streak</div><div class="stat-val" id="stat-streak">0</div></div>
+  </div>
+  <p style="font-size:14px;color:#666;margin-bottom:12px;">Choose a mode:</p>
+  <div class="mode-card featured" onclick="show('screen-gr-setup')">
+    <div style="display:flex;align-items:center;margin-bottom:3px;">
+      <span class="mode-title">经文默写 Given reference</span>
+      <span class="featured-badge">Featured</span>
+    </div>
+    <div class="mode-desc">Book + verse shown — write the full content from memory</div>
+  </div>
+  <div class="mode-card" onclick="show('screen-fill-setup')">
+    <div class="mode-title">填空 Fill in the blank</div>
+    <div class="mode-desc">Key words are hidden — type them from memory</div>
+  </div>
+  <div class="mode-card" onclick="show('screen-study')">
+    <div class="mode-title">学习 Study mode</div>
+    <div class="mode-desc">Read all verses organised by volume</div>
+  </div>
+  <div class="mode-card" onclick="show('screen-cards')">
+    <div class="mode-title">学习卡 Study cards</div>
+    <div class="mode-desc">Hover to peek, click to reveal the full verse</div>
+  </div>
+</div>
+
+<!-- STUDY MODE -->
+<div id="screen-study" class="screen">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:1.25rem;">
+    <button class="btn btn-sm" onclick="goHome()">← Back</button>
+    <h2 style="margin:0;">学习 Study mode</h2>
+  </div>
+  <div id="study-content"></div>
+</div>
+
+<!-- STUDY CARDS -->
+<div id="screen-cards" class="screen">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:0.5rem;">
+    <button class="btn btn-sm" onclick="goHome()">← Back</button>
+    <h2 style="margin:0;">学习卡 Study cards</h2>
+  </div>
+  <p class="muted" style="margin-bottom:4px;">Hover to peek · Click to reveal full verse</p>
+  <div class="tiles-grid" id="tiles-grid"></div>
+</div>
+
+<!-- GR SETUP -->
+<div id="screen-gr-setup" class="screen">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:1.25rem;">
+    <button class="btn btn-sm" onclick="goHome()">← Back</button>
+    <h2 style="margin:0;">经文默写 Setup</h2>
+  </div>
+  <div class="setup-group">
+    <div class="setup-label">Scope — which volumes?</div>
+    <label class="checkbox-row"><input type="checkbox" id="gr-vol1" checked> 第一册 Volume 1 <span class="vol-tag vol-1">Vol 1</span></label>
+    <label class="checkbox-row"><input type="checkbox" id="gr-vol3" checked> 第三册 Volume 3 <span class="vol-tag vol-3">Vol 3</span></label>
+    <label class="checkbox-row"><input type="checkbox" id="gr-vol3o"> 第三册 Optional <span class="vol-tag vol-3o">Vol 3 Opt</span></label>
+  </div>
+  <div class="setup-group">
+    <div class="setup-label">How many questions?</div>
+    <input type="number" class="number-input" id="gr-qcount" value="5" min="1" max="18">
+    <span style="font-size:13px;color:#888;margin-left:8px;">max <span id="gr-max">12</span></span>
+  </div>
+  <button class="btn btn-primary" onclick="startGR()">Start →</button>
+</div>
+
+<!-- GR GAME -->
+<div id="screen-gr" class="screen">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:1rem;">
+    <button class="btn btn-sm" onclick="goHome()">← Back</button>
+    <span class="muted" id="gr-counter"></span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="gr-progress" style="width:0%"></div></div>
+  <div class="ref-display">
+    <div class="ref-book" id="gr-book"></div>
+    <div class="ref-verse" id="gr-ref"></div>
+  </div>
+  <textarea id="gr-input" placeholder="根据以上经文出处，写出经文内容…"></textarea>
+  <div class="btn-row">
+    <button class="btn btn-primary" onclick="checkGR()">Check answer</button>
+    <button class="hint-btn" onclick="showGRHint()">Hint</button>
+    <button class="btn btn-ghost btn-sm" onclick="skipGR()" style="margin-left:auto;">Skip →</button>
+  </div>
+  <div id="gr-feedback"></div>
+  <div id="gr-next" style="display:none;margin-top:12px;">
+    <button class="btn" id="gr-next-btn" onclick="nextGR()">Next verse →</button>
+  </div>
+</div>
+
+<!-- GR SCORE -->
+<div id="screen-gr-score" class="screen">
+  <div class="score-big" id="gr-score-pct"></div>
+  <div class="score-sub" id="gr-score-sub"></div>
+  <div class="score-breakdown" id="gr-score-breakdown"></div>
+  <div class="btn-row" style="justify-content:center;gap:12px;">
+    <button class="btn" onclick="show('screen-gr-setup')">Play again</button>
+    <button class="btn btn-primary" onclick="goHome()">Home</button>
+  </div>
+</div>
+
+<!-- FILL SETUP -->
+<div id="screen-fill-setup" class="screen">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:1.25rem;">
+    <button class="btn btn-sm" onclick="goHome()">← Back</button>
+    <h2 style="margin:0;">填空 Setup</h2>
+  </div>
+  <div class="setup-group">
+    <div class="setup-label">Scope — which volumes?</div>
+    <label class="checkbox-row"><input type="checkbox" id="fill-vol1" checked> 第一册 Volume 1 <span class="vol-tag vol-1">Vol 1</span></label>
+    <label class="checkbox-row"><input type="checkbox" id="fill-vol3" checked> 第三册 Volume 3 <span class="vol-tag vol-3">Vol 3</span></label>
+    <label class="checkbox-row"><input type="checkbox" id="fill-vol3o"> 第三册 Optional <span class="vol-tag vol-3o">Vol 3 Opt</span></label>
+  </div>
+  <div class="setup-group">
+    <div class="setup-label">How many questions?</div>
+    <input type="number" class="number-input" id="fill-qcount" value="5" min="1" max="18">
+    <span style="font-size:13px;color:#888;margin-left:8px;">max <span id="fill-max">12</span></span>
+  </div>
+  <button class="btn btn-primary" onclick="startFill()">Start →</button>
+</div>
+
+<!-- FILL GAME -->
+<div id="screen-fill" class="screen">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:1rem;">
+    <button class="btn btn-sm" onclick="goHome()">← Back</button>
+    <span class="muted" id="fill-counter"></span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="fill-progress" style="width:0%"></div></div>
+  <div class="card">
+    <div style="font-size:13px;color:#666;margin-bottom:8px;" id="fill-ref"></div>
+    <div id="fill-verse" style="font-size:15px;line-height:2.6;"></div>
+  </div>
+  <div class="btn-row" id="fill-actions">
+    <button class="btn btn-primary" onclick="checkFill()">Check answer</button>
+    <button class="hint-btn" onclick="showFillHint()">Hint</button>
+    <button class="btn btn-ghost btn-sm" onclick="skipFill()" style="margin-left:auto;">Skip →</button>
+  </div>
+  <div id="fill-feedback"></div>
+  <div id="fill-next" style="display:none;margin-top:12px;">
+    <button class="btn" onclick="nextFill()">Next verse →</button>
+  </div>
+</div>
+
+<!-- FILL SCORE -->
+<div id="screen-fill-score" class="screen">
+  <div class="score-big" id="fill-score-pct"></div>
+  <div class="score-sub" id="fill-score-sub"></div>
+  <div class="score-breakdown" id="fill-score-breakdown"></div>
+  <div class="btn-row" style="justify-content:center;gap:12px;">
+    <button class="btn" onclick="show('screen-fill-setup')">Play again</button>
+    <button class="btn btn-primary" onclick="goHome()">Home</button>
+  </div>
+</div>
+
+</div><!-- #app -->
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal-box">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+      <span style="font-size:15px;font-weight:500;" id="modal-ref"></span>
+      <span id="modal-vol-tag"></span>
+    </div>
+    <p style="font-size:15px;line-height:1.9;color:#1a1a1a;" id="modal-text"></p>
+    <button class="btn btn-sm" style="margin-top:16px;" onclick="document.getElementById('modal').classList.remove('open')">Close</button>
+  </div>
+</div>
+
+<script>
+const VERSES = [
+  {book:"马太福音",ref:"22:36-38",vol:"1",text:"夫子，律法上的诫命，哪一条是最大的呢？耶稣对他说：你要尽心、尽性、尽意，爱主你的神。这是诫命中的第一，且是最大的。"},
+  {book:"提摩太后书",ref:"3:16-17",vol:"1",text:"圣经都是神所默示的，于教训、督责、使人归正、教导人学义都是有益的，叫属神的人得以完全，预备行各样的善事。"},
+  {book:"约书亚记",ref:"1:8",vol:"1",text:"这律法书不可离开你的口，总要昼夜思想，好使你谨守遵行这书上所写的一切话。如此，你的道路就可以亨通，凡事顺利。"},
+  {book:"约翰福音",ref:"16:24",vol:"1",text:"向来你们没有奉我的名求什么，如今你们求，就必得着，叫你们的喜乐可以满足。"},
+  {book:"腓立比书",ref:"4:6-7",vol:"1",text:"应当一无挂虑，只要凡事藉着祷告、祈求，和感谢，将你们所要的告诉神。神所赐、出人意外的平安必在基督耶稣里保守你们的心怀意念。"},
+  {book:"雅各书",ref:"1:22",vol:"1",text:"只是你们要行道，不要单单听道，自己欺哄自己。"},
+  {book:"希伯来书",ref:"12:11",vol:"1",text:"凡管教的事，当时不觉得快乐，反觉得愁苦；后来却为那经练过的人结出平安的果子，就是义。"},
+  {book:"马可福音",ref:"4:19",vol:"3",text:"后来有世上的思虑、钱财的迷惑，和别样的私欲进来，把道挤住了，就不能结实。"},
+  {book:"箴言",ref:"22:7",vol:"3",text:"富户管辖穷人；欠债的是债主的仆人。"},
+  {book:"传道书",ref:"11:2",vol:"3",text:"你要分给七人，或分给八人，因为你不知道将来有什么灾祸临到地上。"},
+  {book:"提摩太前书",ref:"6:18-19",vol:"3",text:"又要嘱咐他们行善，在好事上富足，甘心施舍，乐意供给人，为自己积成美好的根基，预备将来，叫他们持定那真正的生命。"},
+  {book:"雅各书",ref:"1:2-4",vol:"3",text:"我的弟兄们，你们落在百般试炼中，都要以为大喜乐；因为知道你们的信心经过试验，就生忍耐。但忍耐也当成功，使你们成全、完备，毫无缺欠。"},
+  {book:"马太福音",ref:"11:28-30",vol:"3",text:"凡劳苦担重担的人可以到我这里来，我就使你们得安息。我心里柔和谦卑，你们当负我的轭，学我的样式；这样，你们心里就必得享安息。因为我的轭是容易的，我的担子是轻省的。"},
+  {book:"马太福音",ref:"28:18-20",vol:"3",text:"耶稣进前来，对他们说：天上地下所有的权柄都赐给我了。所以，你们要去，使万民作我的门徒，奉父、子、圣灵的名给他们施洗。凡我所吩咐你们的，都教训他们遵守，我就常与你们同在，直到世界的末了。"},
+  {book:"彼得前书",ref:"4:19",vol:"3o",text:"所以，那照神旨意受苦的人要一心为善，将自己灵魂交与那信实的造化之主。"},
+  {book:"哥林多前书",ref:"6:20",vol:"3o",text:"因为你们是重价买来的。所以，要在你们的身子上荣耀神。"},
+  {book:"歌罗西书",ref:"3:23-24",vol:"3o",text:"无论做什么，都要从心里做，像是给主做的，不是给人做的，因你们知道从主那里必得着基业为赏赐；你们所事奉的乃是主基督。"}
+];
+
+const VOL_LABEL = {"1":"第一册","3":"第三册","3o":"第三册 Optional"};
+const VOL_CLASS = {"1":"vol-1","3":"vol-3","3o":"vol-3o"};
+
+let state = {attempts:0,correct:0,streak:0,mastered:new Set()};
+let grState = {}, fillState = {};
+
+function loadStats(){try{const d=JSON.parse(localStorage.getItem('bvmg3')||'{}');if(d.attempts)state.attempts=d.attempts;if(d.correct)state.correct=d.correct;if(d.streak)state.streak=d.streak;if(d.mastered)state.mastered=new Set(d.mastered);}catch(e){}}
+function saveStats(){try{localStorage.setItem('bvmg3',JSON.stringify({attempts:state.attempts,correct:state.correct,streak:state.streak,mastered:[...state.mastered]}));}catch(e){}}
+loadStats();
+
+function updateHomeStats(){
+  document.getElementById('stat-attempts').textContent=state.attempts;
+  document.getElementById('stat-correct').textContent=state.correct;
+  document.getElementById('stat-streak').textContent=state.streak;
+  document.getElementById('home-mastered').textContent=state.mastered.size;
+}
+
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+function goHome(){show('screen-home');updateHomeStats();}
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+
+function volTag(v){return `<span class="vol-tag ${VOL_CLASS[v]}">${VOL_LABEL[v]}</span>`;}
+
+// ── STUDY MODE ──
+function renderStudy(){
+  const groups={"1":[],"3":[],"3o":[]};
+  VERSES.forEach((v,i)=>groups[v.vol].push({...v,i}));
+  const titles={"1":"第一册 Volume 1","3":"第三册 Volume 3","3o":"第三册 Optional"};
+  let html='';
+  for(const vol of ["1","3","3o"]){
+    html+=`<div class="study-section"><div class="study-section-title">${titles[vol]}</div>`;
+    groups[vol].forEach(v=>{
+      html+=`<div class="study-verse-card">
+        <div class="study-ref">${v.book} ${v.ref} ${volTag(v.vol)}</div>
+        <div class="study-text">${v.text}</div>
+      </div>`;
+    });
+    html+='</div>';
+  }
+  document.getElementById('study-content').innerHTML=html;
+}
+
+// ── STUDY CARDS ──
+function renderCards(){
+  const grid=document.getElementById('tiles-grid');
+  grid.innerHTML=VERSES.map((v,i)=>`
+    <div class="tile" onmouseenter="showTileHint(this,${i})" onmouseleave="hideTileHint(this)" onclick="openModal(${i})">
+      ${state.mastered.has(i)?'<div class="mastered-dot"></div>':''}
+      <div>
+        <div class="tile-ref">${v.ref}</div>
+        <div class="tile-book">${v.book}</div>
+        <div class="tile-book" style="margin-top:3px;">${volTag(v.vol)}</div>
+      </div>
+      <div class="tile-hint" id="tile-hint-${i}"></div>
+    </div>`).join('');
+}
+function showTileHint(el,i){document.getElementById('tile-hint-'+i).textContent=[...VERSES[i].text].slice(0,8).join('')+'…';}
+function hideTileHint(el){const h=el.querySelector('.tile-hint');if(h)h.textContent='';}
+
+// ── MODAL ──
+function openModal(i){
+  const v=VERSES[i];
+  document.getElementById('modal-ref').textContent=v.book+' '+v.ref;
+  document.getElementById('modal-vol-tag').innerHTML=volTag(v.vol);
+  document.getElementById('modal-text').textContent=v.text;
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal(e){if(e.target===document.getElementById('modal'))document.getElementById('modal').classList.remove('open');}
+
+// ── SETUP HELPERS ──
+function getSelectedVols(prefix){
+  const vols=[];
+  if(document.getElementById(prefix+'-vol1').checked)vols.push('1');
+  if(document.getElementById(prefix+'-vol3').checked)vols.push('3');
+  if(document.getElementById(prefix+'-vol3o').checked)vols.push('3o');
+  return vols;
+}
+function getPool(vols){return VERSES.map((v,i)=>({...v,i})).filter(v=>vols.includes(v.vol));}
+function updateMaxLabel(prefix){
+  const vols=getSelectedVols(prefix);
+  const max=getPool(vols).length;
+  document.getElementById(prefix+'-max').textContent=max;
+  const inp=document.getElementById(prefix+'-qcount');
+  if(parseInt(inp.value)>max)inp.value=max;
+}
+['gr','fill'].forEach(p=>{
+  ['vol1','vol3','vol3o'].forEach(v=>{
+    document.getElementById(p+'-'+v).addEventListener('change',()=>updateMaxLabel(p));
+  });
+});
+
+// ── GR GAME ──
+function startGR(){
+  const vols=getSelectedVols('gr');
+  if(!vols.length){alert('Please select at least one volume.');return;}
+  const pool=shuffle(getPool(vols));
+  const n=Math.min(parseInt(document.getElementById('gr-qcount').value)||5,pool.length);
+  grState={pool:pool.slice(0,n),idx:0,results:[],answered:false,hintGiven:false};
+  loadGR();
+  show('screen-gr');
+}
+
+function loadGR(){
+  const q=grState.pool[grState.idx];
+  grState.answered=false; grState.hintGiven=false;
+  const n=grState.pool.length, i=grState.idx;
+  document.getElementById('gr-book').textContent=q.book;
+  document.getElementById('gr-ref').textContent=q.ref;
+  document.getElementById('gr-counter').textContent=(i+1)+' / '+n;
+  document.getElementById('gr-progress').style.width=Math.round((i/n)*100)+'%';
+  document.getElementById('gr-feedback').innerHTML='';
+  document.getElementById('gr-next').style.display='none';
+  document.getElementById('gr-input').value='';
+  document.getElementById('gr-input').placeholder='根据以上经文出处，写出经文内容…';
+  const isLast=grState.idx===grState.pool.length-1;
+  document.getElementById('gr-next-btn').textContent=isLast?'See results →':'Next verse →';
+  setTimeout(()=>document.getElementById('gr-input').focus(),100);
+}
+
+function checkGR(){
+  if(grState.answered)return;
+  const q=grState.pool[grState.idx];
+  const raw=document.getElementById('gr-input').value.trim();
+  if(!raw)return;
+  const u=raw.replace(/\s+/g,''), c=q.text.replace(/\s+/g,'');
+  const sim=similarity(u,c);
+  grState.answered=true; state.attempts++;
+  const ok=sim>=0.85;
+  if(ok){state.correct++;state.streak++;state.mastered.add(q.i);}else{state.streak=0;}
+  grState.results.push({ref:q.book+' '+q.ref,sim,ok,correct:q.text,user:raw});
+  document.getElementById('gr-feedback').innerHTML=ok
+    ?`<div class="feedback-box feedback-correct">✓ 答对了！Accuracy: ${Math.round(sim*100)}%</div>`
+    :`<div class="feedback-box feedback-wrong">Accuracy: ${Math.round(sim*100)}%.<br><br><b>Correct:</b><br><span style="font-size:14px;line-height:1.8;">${renderDiff(u,c)}</span></div>`;
+  document.getElementById('gr-next').style.display='block';
+  saveStats();
+}
+
+function skipGR(){
+  if(grState.answered)return;
+  const q=grState.pool[grState.idx];
+  grState.answered=true; state.attempts++;state.streak=0;
+  grState.results.push({ref:q.book+' '+q.ref,sim:0,ok:false,correct:q.text,skipped:true});
+  document.getElementById('gr-feedback').innerHTML=`<div class="feedback-box feedback-skip">Skipped.<br><br><b>Correct:</b><br><span style="font-size:14px;line-height:1.8;">${q.text}</span></div>`;
+  document.getElementById('gr-next').style.display='block';
+  saveStats();
+}
+
+function showGRHint(){
+  if(grState.hintGiven)return; grState.hintGiven=true;
+  const q=grState.pool[grState.idx];
+  document.getElementById('gr-input').placeholder=[...q.text].slice(0,8).join('')+'…';
+}
+
+function nextGR(){
+  grState.idx++;
+  if(grState.idx>=grState.pool.length){showGRScore();return;}
+  loadGR();
+}
+
+function showGRScore(){
+  const res=grState.results;
+  const total=res.length, correct=res.filter(r=>r.ok).length;
+  const pct=Math.round((correct/total)*100);
+  document.getElementById('gr-score-pct').textContent=pct+'%';
+  document.getElementById('gr-score-pct').style.color=pct>=80?'#1d9e75':pct>=50?'#ba7517':'#d85a30';
+  document.getElementById('gr-score-sub').textContent=`${correct} / ${total} correct · ${getGrade(pct)}`;
+  document.getElementById('gr-score-breakdown').innerHTML=res.map(r=>`
+    <div class="score-row">
+      <span style="font-weight:500;">${r.ref}</span>
+      <span style="color:${r.ok?'#1d9e75':'#d85a30'}">${r.skipped?'Skipped':Math.round(r.sim*100)+'%'} ${r.ok?'✓':'✗'}</span>
+    </div>`).join('');
+  show('screen-gr-score');
+}
+
+// ── FILL GAME ──
+function startFill(){
+  const vols=getSelectedVols('fill');
+  if(!vols.length){alert('Please select at least one volume.');return;}
+  const pool=shuffle(getPool(vols));
+  const n=Math.min(parseInt(document.getElementById('fill-qcount').value)||5,pool.length);
+  fillState={pool:pool.slice(0,n),idx:0,results:[],answered:false,hintGiven:false,blanks:[]};
+  loadFill();
+  show('screen-fill');
+}
+
+function loadFill(){
+  const q=fillState.pool[fillState.idx];
+  fillState.answered=false; fillState.hintGiven=false;
+  const n=fillState.pool.length, i=fillState.idx;
+  document.getElementById('fill-ref').textContent=q.book+' '+q.ref+' · '+VOL_LABEL[q.vol];
+  document.getElementById('fill-counter').textContent=(i+1)+' / '+n;
+  document.getElementById('fill-progress').style.width=Math.round((i/n)*100)+'%';
+  document.getElementById('fill-feedback').innerHTML='';
+  document.getElementById('fill-next').style.display='none';
+  document.getElementById('fill-actions').style.display='flex';
+  renderFillVerse(q.text);
+  const isLast=fillState.idx===fillState.pool.length-1;
+  document.querySelector('#fill-next .btn').textContent=isLast?'See results →':'Next verse →';
+}
+
+// Segment text into words (multi-char chunks) for blanking
+function segmentWords(text){
+  // Split into natural chunks: punctuation breaks, then group 1-4 chars
+  const segs=[];
+  let i=0;
+  const punct=/[，。；：""''、？！《》\s]/;
+  while(i<text.length){
+    if(punct.test(text[i])){segs.push({type:'punct',text:text[i]});i++;}
+    else{
+      // word: 1-3 chars
+      const len=Math.min(Math.floor(Math.random()*2)+1, text.length-i);
+      segs.push({type:'word',text:text.slice(i,i+len)});
+      i+=len;
+    }
+  }
+  return segs;
+}
+
+function renderFillVerse(text){
+  // Deterministic segmentation: split around punctuation, group remaining chars in chunks of 1-2
+  const segs=[];
+  const punct=/[，。；：""''、？！《》]/;
+  let i=0;
+  while(i<text.length){
+    if(punct.test(text[i])){segs.push({type:'punct',text:text[i]});i++;}
+    else{
+      // chunk of 2 chars (or 1 if end)
+      const len=i+1<text.length&&!punct.test(text[i+1])?2:1;
+      segs.push({type:'word',text:text.slice(i,i+len)});
+      i+=len;
+    }
+  }
+  const words=segs.filter(s=>s.type==='word');
+  const hideCount=Math.max(2,Math.floor(words.length*0.35));
+  const toHide=new Set(shuffle(words.map((_,i)=>i)).slice(0,hideCount));
+  let wIdx=0;
+  fillState.blanks=[];
+  let html='<span style="line-height:2.8;">';
+  segs.forEach(s=>{
+    if(s.type==='punct'){html+=s.text;}
+    else{
+      if(toHide.has(wIdx)){
+        const id='fb'+wIdx;
+        const w=Math.max(30,s.text.length*18);
+        fillState.blanks.push({id,answer:s.text});
+        html+=`<input class="fill-blank" id="${id}" style="width:${w}px;" maxlength="${s.text.length+2}" placeholder="${'＿'.repeat(s.text.length)}">`;
+      } else {html+=s.text;}
+      wIdx++;
+    }
+  });
+  document.getElementById('fill-verse').innerHTML=html+'</span>';
+}
+
+function checkFill(){
+  if(fillState.answered)return;
+  let correct=0;
+  fillState.blanks.forEach(b=>{
+    const el=document.getElementById(b.id);
+    if(!el)return;
+    const val=el.value.trim();
+    if(val===b.answer){el.style.color='#1d9e75';el.style.borderBottomColor='#1d9e75';correct++;}
+    else{el.style.color='#d85a30';el.style.borderBottomColor='#d85a30';el.value=b.answer;}
+  });
+  fillState.answered=true; state.attempts++;
+  const total=fillState.blanks.length;
+  const pct=total>0?Math.round((correct/total)*100):100;
+  const ok=pct>=80;
+  if(ok){state.correct++;state.streak++;state.mastered.add(fillState.pool[fillState.idx].i);}else{state.streak=0;}
+  const q=fillState.pool[fillState.idx];
+  fillState.results.push({ref:q.book+' '+q.ref,correct,total,pct,ok});
+  document.getElementById('fill-feedback').innerHTML=ok
+    ?`<div class="feedback-box feedback-correct">✓ 答对了！${correct} / ${total} blanks correct (${pct}%)</div>`
+    :`<div class="feedback-box feedback-wrong">${correct} / ${total} blanks correct (${pct}%). Answers shown above in red.</div>`;
+  document.getElementById('fill-next').style.display='block';
+  document.getElementById('fill-actions').style.display='none';
+  saveStats();
+}
+
+function skipFill(){
+  if(fillState.answered)return;
+  fillState.blanks.forEach(b=>{const el=document.getElementById(b.id);if(el){el.value=b.answer;el.style.color='#888';}});
+  fillState.answered=true; state.attempts++;state.streak=0;
+  const q=fillState.pool[fillState.idx];
+  fillState.results.push({ref:q.book+' '+q.ref,correct:0,total:fillState.blanks.length,pct:0,ok:false,skipped:true});
+  document.getElementById('fill-feedback').innerHTML='<div class="feedback-box feedback-skip">Skipped. Correct answers shown above.</div>';
+  document.getElementById('fill-next').style.display='block';
+  document.getElementById('fill-actions').style.display='none';
+  saveStats();
+}
+
+function showFillHint(){
+  if(fillState.hintGiven)return; fillState.hintGiven=true;
+  const empty=fillState.blanks.filter(b=>{const el=document.getElementById(b.id);return el&&!el.value.trim();});
+  if(!empty.length)return;
+  const pick=empty[Math.floor(Math.random()*empty.length)];
+  const el=document.getElementById(pick.id);
+  if(el){el.value=pick.answer;el.style.color='#185fa5';el.style.borderBottomColor='#185fa5';}
+}
+
+function nextFill(){
+  fillState.idx++;
+  if(fillState.idx>=fillState.pool.length){showFillScore();return;}
+  loadFill();
+}
+
+function showFillScore(){
+  const res=fillState.results;
+  const totalQ=res.length;
+  const totalBlanks=res.reduce((s,r)=>s+r.total,0);
+  const correctBlanks=res.reduce((s,r)=>s+r.correct,0);
+  const pct=totalBlanks>0?Math.round((correctBlanks/totalBlanks)*100):0;
+  document.getElementById('fill-score-pct').textContent=pct+'%';
+  document.getElementById('fill-score-pct').style.color=pct>=80?'#1d9e75':pct>=50?'#ba7517':'#d85a30';
+  document.getElementById('fill-score-sub').textContent=`${correctBlanks} / ${totalBlanks} blanks correct · ${getGrade(pct)}`;
+  document.getElementById('fill-score-breakdown').innerHTML=res.map(r=>`
+    <div class="score-row">
+      <span style="font-weight:500;">${r.ref}</span>
+      <span style="color:${r.ok?'#1d9e75':'#d85a30'}">${r.skipped?'Skipped':r.correct+'/'+r.total+' ('+r.pct+'%)'} ${r.ok?'✓':'✗'}</span>
+    </div>`).join('');
+  show('screen-fill-score');
+}
+
+// ── UTILS ──
+function getGrade(pct){
+  if(pct===100)return '🏆 Perfect!';
+  if(pct>=90)return 'Excellent!';
+  if(pct>=80)return 'Great job!';
+  if(pct>=60)return 'Keep practicing!';
+  return 'Study more & try again!';
+}
+
+function renderDiff(u,c){
+  return [...c].map((ch,i)=>{
+    const uc=u[i];
+    if(uc===undefined)return`<span class="diff-missing">${ch}</span>`;
+    if(uc===ch)return`<span class="diff-correct">${ch}</span>`;
+    return`<span class="diff-wrong">${ch}</span>`;
+  }).join('');
+}
+
+function similarity(a,b){
+  if(!a||!b)return 0;
+  const la=a.length,lb=b.length;
+  const m=Array.from({length:la+1},(_,i)=>Array.from({length:lb+1},(_,j)=>i===0?j:j===0?i:0));
+  for(let i=1;i<=la;i++)for(let j=1;j<=lb;j++)m[i][j]=a[i-1]===b[j-1]?m[i-1][j-1]:1+Math.min(m[i-1][j],m[i][j-1],m[i-1][j-1]);
+  return 1-m[la][lb]/Math.max(la,lb);
+}
+
+// Init non-game screens on navigate
+document.getElementById('screen-study').addEventListener('transitionend',()=>{});
+const origShow=show;
+window.show=function(id){
+  origShow(id);
+  if(id==='screen-study')renderStudy();
+  if(id==='screen-cards')renderCards();
+};
+
+updateHomeStats();
+</script>
+</body>
+</html>
